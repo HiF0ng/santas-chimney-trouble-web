@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09172b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Santa's Chimney Trouble">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Rắc rối đêm Noel: nối đường ống, dẫn ông già Noel tới lò sưởi. Chơi bằng chuột hoặc cảm ứng, đủ 10 màn gốc.">
+  <title>Santa's Chimney Trouble — Rắc rối đêm Noel</title>
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="app.css">
+  <script src="vendor/package/ruffle.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="brand"><img src="icon-192.png" width="44" height="44" alt=""><div><h1>Santa's Chimney Trouble</h1><p>Rắc rối đêm Noel</p></div></header>
+  <nav id="toolbar" aria-label="Điều khiển game">
+    <button id="pause" disabled aria-label="Tạm dừng" aria-pressed="false" title="Tạm dừng (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" d="M8 5v14M16 5v14"/><path class="play-icon" d="m8 5 11 7-11 7Z"/></svg></button>
+    <button id="sound" disabled aria-label="Tắt âm thanh" aria-pressed="false" title="Tắt âm thanh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5Z"/><path class="sound-icon" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="mute-icon" d="m15 9 6 6m0-6-6 6"/></svg></button>
+    <button id="help" aria-label="Hướng dẫn chơi" title="Hướng dẫn chơi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4M12 17h.01"/></svg></button>
+    <button id="fullscreen" aria-label="Toàn màn hình" title="Toàn màn hình"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+    <button id="restart" disabled aria-label="Chơi lại từ menu" title="Chơi lại từ menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button>
+  </nav>
+  <main id="stage" aria-label="Game Rắc rối đêm Noel">
+    <div id="player"></div>
+    <div id="cover">
+      <img src="icon-192.png" alt="" width="88" height="88">
+      <h2 id="cover-title">Santa's Chimney Trouble</h2>
+      <p id="status" role="status">Đang tải game…</p>
+      <button id="enter" class="primary" hidden>Vào game</button>
+    </div>
+  </main>
+  <nav id="scroll-controls" aria-label="Cuộn nhà">
+    <button id="scroll-up" disabled aria-label="Cuộn nhà lên" title="Cuộn nhà lên (↑)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+    <span>Cuộn nhà</span>
+    <button id="scroll-down" disabled aria-label="Cuộn nhà xuống" title="Cuộn nhà xuống (↓)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>
+  </nav>
+  <footer><span>Chạm ô trống để đặt ống · ↑ ↓ cuộn nhà</span><span id="offline-status" role="status">10 màn gốc</span></footer>
+  <p id="rotate">Xoay ngang để nhìn rõ và đặt ống dễ hơn.</p>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <h2 id="help-title">Nối đường cho ông già Noel</h2>
+    <p>Nhấn <strong>Chơi</strong> trong game, rồi chọn cửa đã mở khóa. Chạm hoặc click ô trống để đặt đoạn ống đang có, nối từ miệng ống khói tới lò sưởi trước khi ông già Noel tới.</p>
+    <p>Nhìn hình đoạn ống kế tiếp để tính đường. Dùng nút phá ống trong game khi đặt sai; số lần phá có hạn. Khi đường đã sẵn sàng, dùng nút đón ông già Noel trong game.</p>
+    <p>Cuộn nhà bằng hai nút ↑ ↓ bên phải, phím mũi tên hoặc bánh xe chuột. Đủ điểm và dẫn Noel tới đích để mở cửa tiếp theo. Có <strong>10 cửa</strong>; game lưu cửa đã mở và kỷ lục trên thiết bị.</p>
+    <p>Nút bên trái: tạm dừng, âm thanh, hướng dẫn, toàn màn hình và về menu. Mở hộp thoại hoặc chuyển sang app khác sẽ tạm dừng cả game lẫn đồng hồ đếm ngược.</p>
+    <p>Trên iPhone: mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính để chơi như ứng dụng web. Tải xong tài nguyên một lần để chơi offline.</p>
+    <form method="dialog"><button autofocus>Đóng</button></form>
+  </dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <h2 id="restart-title">Về menu từ đầu?</h2>
+    <p>Lượt đang chơi sẽ kết thúc. Cửa đã mở khóa và kỷ lục vẫn được giữ trên thiết bị.</p>
+    <div class="dialog-actions"><form method="dialog"><button autofocus>Hủy</button></form><button id="confirm-restart" class="primary">Về menu</button></div>
+  </dialog>
+</body>
+</html>

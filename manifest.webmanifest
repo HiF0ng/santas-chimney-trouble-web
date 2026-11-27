@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Santa's Chimney Trouble",
+  "short_name": "Santa's Chimney",
+  "description": "Rắc rối đêm Noel — nối đường ống cho ông già Noel, 10 màn gốc.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#09172b",
+  "theme_color": "#09172b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
