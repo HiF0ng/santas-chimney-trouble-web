@@ -1,4 +1,4 @@
-const VERSION = 'santa-chimney-v7';
+const VERSION = 'santa-chimney-v8';
 const ASSETS = ['./','index.html','app.css','app.js','game.swf','manifest.webmanifest',
   'icon-192.png','icon-512.png','vendor/package/ruffle.js',
   'vendor/package/ruffle_web_bg.QDRSAAAZ.wasm','vendor/package/ruffle_web-wasm_mvp_bg.UMWKJ7EM.wasm'];
